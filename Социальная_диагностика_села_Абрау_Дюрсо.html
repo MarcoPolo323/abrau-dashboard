@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Социальная диагностика села Абрау-Дюрсо</title>
+<meta name="claude:search" content="Учебный статистический обзор села Абрау-Дюрсо: население по переписям, туристская нагрузка, виноделие и ограничения территории. Карточки показателей, графики и таблицы, дашборд социальной диагностики.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f2; --card:#ffffff; --ink:#12252b; --muted:#4d6269; --line:#cfdcdb;
+  --sea:#17788f; --pine:#2f5d46; --peak:#b5700f; --seasoft:#d6e9ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1b1f;--card:#16272c;--ink:#e6f0f0;--muted:#9bb2b8;--line:#2a4047;--sea:#4fb6cc;--pine:#7fc29b;--peak:#e3a343;--seasoft:#1d3a43;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1b1f;--card:#16272c;--ink:#e6f0f0;--muted:#9bb2b8;--line:#2a4047;--sea:#4fb6cc;--pine:#7fc29b;--peak:#e3a343;--seasoft:#1d3a43;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",Arial,sans-serif}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.2;margin:0}
+main{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-bottom:34px}
+.top a{color:var(--sea);text-decoration:none;border-bottom:1px solid transparent}
+.top a:hover,.top a:focus-visible{border-color:var(--sea);outline:none}
+h1{font-size:clamp(30px,6vw,48px);max-width:16ch}
+.lead{color:var(--muted);max-width:60ch;margin:12px 0 30px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px 20px}
+.hero h2{font-size:20px;margin-bottom:4px}
+.hero p{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:62ch}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:10px 0}
+.row .lab{font-size:15px;color:var(--muted)}
+.track{background:var(--seasoft);height:34px;border-radius:3px;position:relative;overflow:hidden}
+.fill{height:100%;display:flex;align-items:center;padding-left:10px;font-weight:700;color:#fff;font-size:15px;white-space:nowrap}
+.f1{background:var(--sea);width:17%}
+.f2{background:var(--peak);width:100%}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+h2.sec{font-size:26px;margin:46px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+details.k{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+details.k summary{cursor:pointer;list-style:none}
+details.k summary::-webkit-details-marker{display:none}
+details.k summary:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+.k .n{font:700 28px/1.1 "PT Serif",Georgia,serif;display:block;margin:4px 0}
+.k .t{font-size:14px;color:var(--muted);display:block}
+.k .d{font-size:14px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 28px}
+.finds h3{font-size:19px;margin-bottom:4px}
+.finds p{margin:0;color:var(--muted)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.chart h3{font-size:18px;margin-bottom:10px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:"PT Sans",Arial,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700}
+.wrap{overflow-x:auto}
+.lv{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-bottom:2px}
+.lv.v{color:var(--sea);border-color:var(--sea)}
+.lv.r{color:var(--peak);border-color:var(--peak)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:6px 0}
+footer{margin-top:46px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:520px){.row{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<main><nav class="top" aria-label="Разделы"><a href="#overview">Обзор</a><a href="#findings">Главное</a><a href="#people">Население</a><a href="#tourism">Туризм</a><a href="#economy">Экономика</a><a href="#limits">Территория</a><a href="#data">О данных</a></nav>
+<header id="overview"><h1>Социальная диагностика села Абрау-Дюрсо</h1>
+<p class="lead">Сколько людей живёт в селе и какую нагрузку добавляют гости. У каждой цифры указаны уровень и источник.</p>
+<section class="hero"><h2>Гостей за год в 160 раз больше, чем жителей</h2>
+<p>Перепись 2021 года и число посетителей курорта в рекордный год по данным компании.</p>
+<div class="row"><span class="lab">Жители села</span><div class="track"><div class="fill" style="width:14%;background:var(--sea)">3 752</div></div></div>
+<div class="row"><span class="lab">Посещения за год</span><div class="track"><div class="fill" style="width:100%;background:var(--peak)">около 600 тыс.</div></div></div>
+<p class="note">Полоса жителей увеличена, чтобы вместить подпись. Посещения — не одновременное число людей.</p></section></header>
+<section><h2 class="sec">Ключевые показатели</h2><p class="sub">Нажмите на карточку, чтобы увидеть расчёт.</p><div class="kpis">
+<details class="k"><summary><span class="t">Население, 2021</span><span class="n">3 752</span><span class="t">человека</span></summary><p class="d">Росстат, перепись на 1 октября 2021 года.</p></details>
+<details class="k"><summary><span class="t">Рост с 2002 года</span><span class="n">+25,8 %</span><span class="t">+770 человек</span></summary><p class="d">С 2 982 до 3 752 человек. Расчёт автора.</p></details>
+<details class="k"><summary><span class="t">Темп 2010–2021</span><span class="n">0,6 %</span><span class="t">в год, было 2,1 %</span></summary><p class="d">Рост заметно замедлился.</p></details>
+<details class="k"><summary><span class="t">Женщины, 2021</span><span class="n">50,5 %</span><span class="t">1 018 на 1 000 мужчин</span></summary><p class="d">1 893 женщины и 1 859 мужчин.</p></details>
+<details class="k"><summary><span class="t">Средняя нагрузка</span><span class="n">1 644</span><span class="t">посетителя в день</span></summary><p class="d">600 000 / 365. Расчёт автора.</p></details>
+<details class="k"><summary><span class="t">Летняя нагрузка</span><span class="n">Кс ≈ 1,9</span><span class="t">сценарий</span></summary><p class="d">Допущение: половина посещений приходится на 92 дня лета. Официального учёта по месяцам нет.</p></details>
+</div></section>
+<section id="findings"><h2 class="sec">Главное</h2><div class="finds">
+<div><h3>Рост замедлился</h3><p>С 2,1 % до 0,6 % в год.</p></div>
+<div><h3>Два опорных занятия</h3><p>Виноделие и туризм дополняют друг друга.</p></div>
+<div><h3>Озеро под нагрузкой</h3><p>Памятник природы с высокой рекреационной нагрузкой.</p></div>
+<div><h3>Данных о селе мало</h3><p>Нет занятости, доходов и мощности сетей.</p></div></div></section>
+<section id="people"><h2 class="sec">Население</h2><div class="cols">
+<div class="chart"><h3>Численность, человек</h3><svg viewBox="0 0 360 220" role="img" aria-label="2002 год 2982, 2010 год 3519, 2021 год 3752"><line x1="30" y1="180" x2="350" y2="180" stroke="var(--line)"/><rect x="40.0" y="60.78358208955224" width="70.0" height="119.21641791044776" fill="var(--sea)"/><text x="75.0" y="52.78358208955224" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2 982</text><text x="75.0" y="202" text-anchor="middle" font-size="14" fill="currentColor">2002</text><rect x="140.0" y="39.31503198294243" width="70.0" height="140.68496801705757" fill="var(--sea)"/><text x="175.0" y="31.31503198294243" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">3 519</text><text x="175.0" y="202" text-anchor="middle" font-size="14" fill="currentColor">2010</text><rect x="240.0" y="30.0" width="70.0" height="150.0" fill="var(--sea)"/><text x="275.0" y="22.0" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">3 752</text><text x="275.0" y="202" text-anchor="middle" font-size="14" fill="currentColor">2021</text></svg><p class="note">Источник: Росстат.</p></div>
+<div class="chart"><h3>Прирост</h3><div class="wrap"><table><tr><th>Период</th><th>Чел.</th><th>Темп</th><th>В год</th></tr><tr><td>2002–2010</td><td>+537</td><td>+18,0 %</td><td>2,1 %</td></tr><tr><td>2010–2021</td><td>+233</td><td>+6,6 %</td><td>0,6 %</td></tr><tr><td>2002–2021</td><td>+770</td><td>+25,8 %</td><td>1,2 %</td></tr></table></div></div></div><div class="kpis" style="margin-top:14px"><details class="k"><summary><span class="t">Мужчины, 2021</span><span class="n">1 859</span><span class="t">49,5 % населения</span></summary><p class="d">Росстат, перепись 2021 года.</p></details><details class="k"><summary><span class="t">Средний прирост</span><span class="n">≈41</span><span class="t">человек в год, 2002–2021</span></summary><p class="d">770 человек за 19 лет. Расчёт автора.</p></details></div></section>
+<section id="tourism"><h2 class="sec">Туристская нагрузка</h2><p class="sub">Расчёты автора; продолжительность визита и летняя доля — допущения.</p><div class="kpis"><details class="k"><summary><span class="t">Посещений на жителя</span><span class="n">160</span><span class="t">в рекордный год</span></summary><p class="d">600 000 / 3 752.</p></details><details class="k"><summary><span class="t">Ожидание к 2029</span><span class="n">1 млн</span><span class="t">посетителей, +67 %</span></summary><p class="d">Прогноз компании, СберПро.</p></details><details class="k"><summary><span class="t">Эквивалентная численность</span><span class="n">5,4–7,0 тыс.</span><span class="t">визит 1–2 дня</span></summary><p class="d">Жители плюс гости в пересчёте на год.</p></details><details class="k"><summary><span class="t">Гостей в день летом</span><span class="n">3 261</span><span class="t">сценарий</span></summary><p class="d">Половина годового потока за 92 дня.</p></details></div><div class="cols" style="margin-top:14px"><div class="chart"><h3>Людей на территории в день</h3><svg viewBox="0 0 360 220" role="img" aria-label="Людей на территории в день"><line x1="30" y1="180" x2="350" y2="180" stroke="var(--line)"/><rect x="40.0" y="99.74903750178241" width="70.0" height="80.25096249821759" fill="var(--sea)"/><text x="75.0" y="91.74903750178241" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">3 752</text><text x="75.0" y="202" text-anchor="middle" font-size="14" fill="currentColor">Жители</text><rect x="140.0" y="64.58576928561243" width="70.0" height="115.41423071438757" fill="var(--sea)"/><text x="175.0" y="56.58576928561243" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">5 396</text><text x="175.0" y="202" text-anchor="middle" font-size="14" fill="currentColor">В среднем</text><rect x="240.0" y="30.0" width="70.0" height="150.0" fill="var(--sea)"/><text x="275.0" y="22.0" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">7 013</text><text x="275.0" y="202" text-anchor="middle" font-size="14" fill="currentColor">Летом</text></svg><p class="note">Расчёт автора.</p></div><div class="chart"><h3>Гостей в день, в среднем</h3><svg viewBox="0 0 360 220" role="img" aria-label="Гостей в день, в среднем"><line x1="30" y1="180" x2="350" y2="180" stroke="var(--line)"/><rect x="40.0" y="90.0" width="105.0" height="90.0" fill="var(--sea)"/><text x="92.5" y="82.0" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">1 644</text><text x="92.5" y="202" text-anchor="middle" font-size="14" fill="currentColor">Рекордный год</text><rect x="190.0" y="30.0" width="105.0" height="150.0" fill="var(--sea)"/><text x="242.5" y="22.0" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2 740</text><text x="242.5" y="202" text-anchor="middle" font-size="14" fill="currentColor">Прогноз 2029</text></svg><p class="note">600 тыс. и 1 млн в год.</p></div></div></section><section id="economy"><h2 class="sec">Экономика</h2><p class="sub">Показатели группы компаний и края на село не переносятся.</p><div class="kpis">
+<details class="k"><summary><span class="t">Выручка группы, 2025</span><span class="n">21,2 млрд ₽</span><span class="t">+7,6 % к 2024</span></summary><p class="d">Консолидированная выручка группы «Абрау-Дюрсо». Источник: Интерфакс.</p></details>
+<details class="k"><summary><span class="t">Продажи группы, 2025</span><span class="n">68,1 млн</span><span class="t">бутылок</span></summary><p class="d">Источник: Интерфакс.</p></details>
+<details class="k"><summary><span class="t">Виноградники группы</span><span class="n">4,1 тыс. га</span><span class="t">урожай 26,6 тыс. т</span></summary><p class="d">2025 год. Источник: «Коммерсантъ».</p></details>
+<details class="k"><summary><span class="t">Зарплата в гостиницах и общепите</span><span class="n">43 224 ₽</span><span class="t">край, 2022</span></summary><p class="d">86,0 % от средней по краю (50 252 ₽). Краснодарстат.</p></details></div>
+<div class="cols" style="margin-top:14px"><div class="chart"><h3>Выручка группы, млрд ₽</h3><svg viewBox="0 0 360 220" role="img" aria-label="2024 год 19,7, 2025 год 21,2"><line x1="30" y1="180" x2="350" y2="180" stroke="var(--line)"/><rect x="40.0" y="40.61320754716979" width="105.0" height="139.3867924528302" fill="var(--sea)"/><text x="92.5" y="32.61320754716979" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">19,7</text><text x="92.5" y="202" text-anchor="middle" font-size="14" fill="currentColor">2024</text><rect x="190.0" y="30.0" width="105.0" height="150.0" fill="var(--sea)"/><text x="242.5" y="22.0" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">21,2</text><text x="242.5" y="202" text-anchor="middle" font-size="14" fill="currentColor">2025</text></svg><p class="note">Шкала от нуля.</p></div></div><div class="kpis" style="margin-top:14px"><details class="k"><summary><span class="t">Чистая прибыль группы, 2025</span><span class="n">1,9 млрд ₽</span><span class="t">+4–6 % к 2024</span></summary><p class="d">Оценки разных форм отчётности. Источники: «Коммерсантъ», «Ведомости».</p></details><details class="k"><summary><span class="t">Урожай с гектара, группа</span><span class="n">≈6,5 т</span><span class="t">2025 год</span></summary><p class="d">26,6 тыс. т / 4,1 тыс. га всех виноградников. Расчёт автора.</p></details><details class="k"><summary><span class="t">Инвестиции в виноградарство</span><span class="n">440 млн ₽</span><span class="t">группа, 2025</span></summary><p class="d">Источник: РБК.</p></details></div></section>
+<section id="limits"><h2 class="sec">Территория</h2><div class="cols">
+<div class="chart"><h3>Положение</h3><div class="wrap"><table><tr><td>Городской округ</td><td>Новороссийск</td></tr><tr><td>Населённых пунктов в сельском округе</td><td>4</td></tr><tr><td>Площадь памятника природы «Озеро Абрау»</td><td>175,91 га</td></tr></table></div></div>
+<div class="chart"><h3>Ограничения у воды</h3><div class="wrap"><table><tr><td>Водоохранная зона озера</td><td>50 м</td></tr><tr><td>Водоохранная зона моря</td><td>500 м</td></tr><tr><td>Береговая полоса общего пользования</td><td>20 м</td></tr></table></div><p class="note">Водный кодекс РФ, ст. 6 и 65.</p></div></div><div class="kpis" style="margin-top:14px"><details class="k"><summary><span class="t">Длина озера</span><span class="n">3,1 км</span><span class="t">ширина до 980 м</span></summary><p class="d">Управление ООПТ края.</p></details><details class="k"><summary><span class="t">Глубина озера</span><span class="n">≈10 м</span><span class="t">максимальная</span></summary><p class="d">Управление ООПТ края.</p></details></div></section>
+<section id="data"><h2 class="sec">О данных</h2><ul class="gaps"><li>600 тыс. посетителей — оценка компании, а не официальная статистика.</li><li>Летний коэффициент — расчётный сценарий.</li><li>Нет данных по селу о возрасте, миграции, занятости, бюджете и сетях.</li></ul></section>
+<footer>Учебный обзор, декабрь 2026. Росстат; фонд развития Абрау; СберПро; Интерфакс; «Коммерсантъ»; «Ведомости»; РБК; Краснодарстат; Водный кодекс РФ.</footer></main>
+</body>
+</html>
